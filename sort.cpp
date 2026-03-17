@@ -61,8 +61,22 @@ void bubble_sort(array& arr) {
     }
 }
 
+void insertion_sort(array& arr) {
+    for (int i = 1; i < ARRSIZE; i++) {
+        int j = i;
+        while (j > 0 && arr[j - 1] > arr[j]) {
+            uint temp{arr[j]};
+            arr[j] = arr[j - 1];
+            arr[--j] = temp;
+            sleepfor(TIME);
+            draw(arr);
+        }
+    }
+}
+
 const std::unordered_map<std::string, std::function<void(array&)>> func_map {
     {"bubble", bubble_sort},
+    {"insert", insertion_sort}
 };
 
 void printUse(char* cmd) {
@@ -74,7 +88,8 @@ void printHelp(char* cmd) {
     std::println("usage:\n\
 \t{} [-h] [-s size] [-S symbol] [-d min:max] [-t ms] [-g gap] [algorithm]\n\
 algorithms:\n\
-\tbubble sort: \"bubble\"", cmd);
+\tbubble sort: bubble\n\
+\tinsertion sort: insert\n", cmd);
     exit(0);
 }
 
